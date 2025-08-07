@@ -1,0 +1,30 @@
+main {
+  height: 100vh;
+  width: 100vw;
+}
+
+.page1 {
+  width: 100%;
+  height: 100%;
+  background-color: skyblue;
+}
+.page2 {
+  width: 100%;
+  height: 100%;
+  background-color: beige;
+  display: flex;
+  align-items: center;
+}
+.page3 {
+  width: 100%;
+  height: 100%;
+  background-color: rgb(23, 162, 217);
+}
+
+h1 {
+  color: black;
+  font-size: 500px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-weight: 100;
+}

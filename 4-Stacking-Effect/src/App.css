@@ -1,0 +1,78 @@
+.panel {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Description panel with text inside */
+.description.panel {
+  flex-direction: column;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+.description.panel h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.description.panel p {
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+/* Scroll down arrow */
+.scroll-down {
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arrow {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid white;
+  margin-top: 5px;
+}
+
+/* Color classes */
+.blue {
+  background-color: #1e90ff;
+}
+
+.gray {
+  background-color: #555;
+}
+
+.red {
+  background-color: #e63946;
+}
+
+.orange {
+  background-color: #ff7f50;
+}
+
+.purple {
+  background-color: #6a4c93;
+}
+
+/* For text readability on light panels */
+.description.panel h1,
+.description.panel p,
+.end-pin h1 {
+  color: #111;
+}
+
+/* Optional: smooth wrapper sizing */
+#smooth-wrapper,
+#smooth-content {
+  width: 100%;
+}

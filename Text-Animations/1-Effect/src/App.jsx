@@ -98,47 +98,29 @@ const App = () => {
   })
 
   //animating page 4
-  useGSAP(() => {
-    // Pin the wrapper
 
-    ScrollTrigger.create({
-      trigger: '#page4',
-      scroller: 'body',
-      start: 'top 0%',
-      end: '+=1000', // longer scroll = slower animation
-      pin: true,
+  useGSAP(() => {
+    // make sure element exists
+    const pinSection = document.querySelector('#page4')
+    const pinAmount = 100
+
+    gsap.set(pinSection, { marginBottom: pinAmount + 'vh' })
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: pinSection,
+        start: 'top top',
+        end: '+=' + pinAmount * 2 + '%', // pin scroll distance
+        pin: true,
+        pinSpacing: false,
+        scrub: true,
+        markers: true, // show start/end markers
+      },
     })
 
-    // Animate .explore
-    gsap.fromTo(
-      '.explore',
-      { x: '70%' },
-      {
-        x: '-100%',
-        scrollTrigger: {
-          trigger: '#page4',
-          scroller: 'body',
-          start: 'top 0%',
-          end: '+=2000',
-          scrub: 2, // smooth, slower motion
-        },
-      }
-    )
-    // Animate .endless
-    gsap.fromTo(
-      '.endless',
-      { x: '-70%' },
-      {
-        x: '30%',
-        scrollTrigger: {
-          trigger: '#page4',
-          scroller: 'body',
-          start: 'top 10%',
-          end: '+=1000',
-          scrub: 2,
-        },
-      }
-    )
+    tl.fromTo('.explore', { x: '70%' }, { x: '-100%', ease: 'power1.inOut' })
+      .fromTo('.endless', { x: '-70%' }, { x: '30%', ease: 'power1.inOut' }, 0) //to start at same time
+      .to({}, { duration: 0.5 }) // small pause
   }, [])
 
   return (
@@ -175,9 +157,9 @@ const App = () => {
           </h1>
         </div>
       </div>
-      <div id="page4">
+      <div id="page4" className="page4">
         <h1 className="explore">We set the bar high</h1>
-        <h1 className="endless">For our Projects</h1>
+        <h1 className="endless">For Our Projects</h1>
       </div>
       <div id="page5"></div>
     </div>
